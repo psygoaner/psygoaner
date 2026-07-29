@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lokale Dokumentenerkennung</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Dokumentenerkennung</h1>
+  <p class="subtitle">PDF, JPG oder PNG hochladen &ndash; l&auml;uft komplett lokal auf diesem Mac</p>
+
+  <div id="dropzone" class="dropzone">
+    <p>Datei hierher ziehen<br>oder</p>
+    <label class="file-button">
+      Datei ausw&auml;hlen
+      <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf" hidden>
+    </label>
+    <p id="fileName" class="file-name"></p>
+  </div>
+
+  <button id="processButton" class="process-button" disabled>Verarbeiten</button>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Verarbeite Dokument (OCR + lokales LLM laufen auf der CPU, das kann etwas dauern)&hellip;</p>
+  </div>
+
+  <div id="errorBox" class="error hidden"></div>
+
+  <div id="results" class="results hidden">
+    <h2>Strukturierte Daten</h2>
+    <div id="warningBox" class="warning hidden"></div>
+    <table class="fields-table" id="fieldsTable"></table>
+
+    <h3>Positionen</h3>
+    <table class="items-table" id="itemsTable">
+      <thead><tr><th>Bezeichnung</th><th>Menge</th><th>Einzelpreis</th></tr></thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+
+    <details class="raw-text-details">
+      <summary>Erkannter Rohtext (OCR)</summary>
+      <pre id="rawText"></pre>
+    </details>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

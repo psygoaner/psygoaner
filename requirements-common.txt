@@ -1,0 +1,10 @@
+# Gemeinsame Abhaengigkeiten, unabhaengig vom gewaehlten OCR-Backend.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+python-multipart>=0.0.9
+python-dotenv>=1.0
+PyMuPDF>=1.23,<2.0
+Pillow>=10.0,<11.0
+requests>=2.31,<3.0
+numpy>=1.24,<2.0
+pydantic>=2.5,<3.0

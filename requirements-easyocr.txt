@@ -1,0 +1,9 @@
+# OCR_BACKEND=easyocr
+# CPU-only PyTorch + EasyOCR. Auf macOS installiert "pip install torch"
+# bereits einen CPU-Build (es gibt keine CUDA-Wheels fuer macOS) -
+# ein spezieller --index-url ist hier anders als unter Linux/Windows
+# nicht noetig.
+-r requirements-common.txt
+torch==2.2.2
+torchvision==0.17.2
+easyocr==1.7.1
